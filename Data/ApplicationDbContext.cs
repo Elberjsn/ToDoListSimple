@@ -11,5 +11,5 @@ public class ApplicationDbContext : IdentityDbContext
     {
     }
     
-    public DbSet<ToDo> ToDo { get; set; } = default!;
+    public DbSet<ToDo> ToDo { get; set; }
 }

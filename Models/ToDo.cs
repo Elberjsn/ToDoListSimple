@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using TodoListApp.Models.enuns;
 
 namespace TodoListApp.Models;
 
@@ -9,7 +10,8 @@ public class ToDo
     
     [DisplayName("Titulo")]
     [Required(ErrorMessage = "Titulo é obligatorio")]
-    public string Title { get; set; }
+    [StringLength(50, ErrorMessage = "Titulo não pode ter mais de 50 caracteres")]
+    public string Title { get; set; } = null!;
     
     [DisplayName("Concluido")]
     public bool IsCompleted { get; set; }
@@ -24,6 +26,7 @@ public class ToDo
     public DateTime? CompletedAt { get; set; }
 
     [DisplayName("Descrição")]
+    [MaxLength(1000, ErrorMessage = "Descrição não pode ter mais de 1000 caracteres")]
     public string? Description { get; set; }
     
     [DisplayName("Prioridade")]
@@ -31,5 +34,5 @@ public class ToDo
     public int Priority { get; set; } // 1 (High) to 5 (Low)
     
     [DisplayName("Categoria")]
-    public string? Category { get; set; }
+    public CategoryEnum? Category { get; set; }
 }
