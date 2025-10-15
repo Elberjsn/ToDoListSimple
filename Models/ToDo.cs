@@ -35,4 +35,6 @@ public class ToDo
     
     [DisplayName("Categoria")]
     public CategoryEnum? Category { get; set; }
+
+    public string UserName { get; set; }
 }

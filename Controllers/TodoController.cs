@@ -38,7 +38,7 @@ namespace TodoListApp.Controllers
 
             var toDo = await _context.ToDo
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (toDo == null)
+            if (toDo == null || toDo.UserName != User.Identity.Name)
             {
                 return NotFound();
             }
@@ -53,12 +53,16 @@ namespace TodoListApp.Controllers
         }
 
         // POST: Todo/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Title,IsCompleted,CreatedAt,LastUpdate,CompletedAt,Description,Priority,Category")] ToDo toDo)
+        public async Task<IActionResult> Create([Bind("Id,Title,Description,Priority,Category")] ToDo toDo)
         {
+            Console.WriteLine(toDo.ToString());
+            toDo.IsCompleted = false;
+            toDo.CreatedAt = DateTime.Now;
+            toDo.LastUpdate = DateTime.Now;
+            toDo.UserName = User.Identity.Name;
+            
             if (ModelState.IsValid)
             {
                 _context.Add(toDo);
@@ -105,7 +109,7 @@ namespace TodoListApp.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!ToDoExists(toDo.Id))
+                    if (!ToDoExists(toDo.Id) || toDo.UserName != User.Identity.Name)
                     {
                         return NotFound();
                     }
@@ -129,7 +133,7 @@ namespace TodoListApp.Controllers
 
             var toDo = await _context.ToDo
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (toDo == null)
+            if (toDo == null || toDo.UserName != User.Identity.Name)
             {
                 return NotFound();
             }
